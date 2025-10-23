@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Philippines Weather Checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>🌤️ Weather Checker</h1>
+            <p class="subtitle">Real-time weather updates across the Philippines</p>
+        </header>
+
+        <form method="post" class="search-form">
+            <input id="city" list="cities" name="city" placeholder="Let’s see what the skies say today" required>
+            <datalist id="cities">
+                <!-- Add city options here -->
+            </datalist>
+            <button type="submit">Check</button>
+        </form>
+
+        {% if weather %}
+        <section class="weather-card">
+            <div class="card-header">
+                <h2>{{ weather.city }}</h2>
+                <p>{{ weather.condition | title }}</p>
+            </div>
+            <div class="card-body">
+                <div class="temp">{{ weather.temperature }}°C</div>
+                <ul class="details">
+                    <li>💧 Humidity: {{ weather.humidity }}%</li>
+                    <li>💨 Wind: {{ weather.wind }} m/s</li>
+                    <li>🌅 Sunrise: {{ weather.sunrise }}</li>
+                    <li>🌇 Sunset: {{ weather.sunset }}</li>
+                    <li>🌡️ Feels Like: {{ weather.feels_like }}°C</li>
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+    </main>
+</body>
+</html>
